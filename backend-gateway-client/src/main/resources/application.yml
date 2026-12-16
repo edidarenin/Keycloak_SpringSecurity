@@ -1,0 +1,29 @@
+server:
+  port: 9090
+
+spring:
+  main:
+    web-application-type: reactive
+  application.name: backend-gateway-client
+  cloud:
+    gateway:
+      routes:
+        - id: resources
+          uri: http://localhost:9191/api
+          predicates:
+            Path=/api/**
+      default-filters: TokenRelay=
+  security:
+    oauth2:
+      client:
+        registration:
+          backend-gateway-client:
+            provider: my-provider
+            client-id: backend-gateway-client
+            client-secret: R9Q1k9fm8N7uEFiFHZ8FuEdnSBfJ3zQH
+            authorization-grant-type: authorization_code
+            redirect-uri: "http://localhost:9090/login/oauth2/code/backend-gateway-client"
+            scope: openid
+        provider:
+          my-provider:
+            issuer-uri: http://localhost:8080/auth/realms/ITM
